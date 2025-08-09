@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "Cotacoes API - Demo",
+    "_postman_id": "demo-collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/auth/login",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"admin@demo.com\",\"password\":\"demo123\"}"
+        }
+      }
+    },
+    {
+      "name": "Quotation DEMO",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/api/quotations/demo",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "quotations",
+            "demo"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Evaluate DEMO",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/api/quotations/demo/evaluations",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "quotations",
+            "demo",
+            "evaluations"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"weights\":{\"price\":0.6,\"freight\":0.15,\"leadTime\":0.15,\"loyalty\":0.1}}"
+        }
+      }
+    },
+    {
+      "name": "Report DEMO (PDF)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/api/quotations/demo/report.pdf",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "quotations",
+            "demo",
+            "report.pdf"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Audit Events",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/api/audit",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "api",
+            "audit"
+          ]
+        },
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:3333"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
